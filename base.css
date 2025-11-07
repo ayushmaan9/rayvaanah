@@ -1,0 +1,192 @@
+/*
+  SEO Improvement: SELF-HOSTED FONTS
+  - Loading fonts from Google is render-blocking and slow.
+  - Self-hosting them and using @font-face with `font-display: swap;`
+    is significantly faster and better for Core Web Vitals (CWV).
+  - You must download these font files (in .woff2 format) and
+    place them in an /assets/fonts/ directory.
+*/
+
+/* Inter Font Family */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap; /* Crucial for performance */
+  src: url('/assets/fonts/inter-v12-latin-300.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/inter-v12-latin-regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/assets/fonts/inter-v12-latin-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/inter-v12-latin-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/inter-v12-latin-700.woff2') format('woff2');
+}
+
+/* Bodoni Moda Font Family */
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/bodoni-moda-v10-latin-regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/bodoni-moda-v10-latin-700.woff2') format('woff2');
+}
+
+/* Base Styles */
+html {
+    font-size: 16px;
+    /* SEO Improvement: Accessibility
+      - `scroll-padding-top` ensures that when a user clicks an anchor link (e.g., #contact-form),
+        the content isn't hidden behind the sticky navigation bar.
+    */
+    scroll-padding-top: 100px; /* Adjust to match your nav height */
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-normal);
+    color: var(--color-black);
+    background-color: var(--color-white);
+    overflow-x: hidden;
+    /* SEO Improvement: Better font rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Typography */
+h1, .h1 {
+    font-family: var(--font-display);
+    font-size: var(--fs-h1); /* Use clamp() from variables.css */
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--ls-tight);
+    color: var(--color-black);
+}
+
+h2, .h2 {
+    font-family: var(--font-display);
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--ls-tight);
+    color: var(--color-black);
+}
+
+h3, .h3 {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-snug);
+    color: var(--color-black);
+}
+
+h4, .h4 {
+    font-family: var(--font-body); /* Body font for h4 is often more readable */
+    font-size: var(--fs-h4);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-snug);
+    color: var(--color-black);
+}
+
+p {
+    margin-bottom: var(--space-md);
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+.lead-text {
+    font-size: var(--fs-body-lg);
+    line-height: var(--lh-relaxed);
+    color: var(--color-gray-600);
+}
+
+/* Links */
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+/* Selection */
+::selection {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+}
+
+/* SEO Improvement: Accessibility Focus Styles
+  - `:focus-visible` is the modern standard. It shows an outline for keyboard
+    users (A11y) but NOT for mouse clicks (which annoys designers).
+*/
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-gray-100);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-gray-400);
+    border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gray-500);
+}
+
+/* Dark theme adjustments */
+.dark-theme body {
+    background-color: var(--color-black);
+    color: var(--color-white);
+}
+.dark-theme h1,
+.dark-theme h2,
+.dark-theme h3,
+.dark-theme h4 {
+    color: var(--color-white);
+}
+.dark-theme .lead-text {
+    color: var(--color-gray-400);
+}

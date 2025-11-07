@@ -1,0 +1,14 @@
+# Rayvaanah Realtors robots.txt
+# This file tells search engine crawlers which pages to crawl or not crawl.
+
+User-agent: *
+# Allow all major crawlers to access the site
+Allow: /
+
+# Disallow crawling of backend, docs, and assets that shouldn't be indexed
+Disallow: /backend/
+Disallow: /docs/
+Disallow: /assets/tenders/
+
+# Location of your sitemap, using your domain
+Sitemap: https://rayvaanahrealtors.com/sitemap.xml
